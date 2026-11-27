@@ -506,13 +506,12 @@ function drawPage(): Canvas {
 // ---------------------------------------------------------------------------
 
 function main(): void {
-  const outDir = process.env.OUTPUT_DIR ?? "/output";
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
   const outPath = path.join(outDir, "entry.png");
   fs.mkdirSync(outDir, { recursive: true, mode: 0o755 });
   const png = encodePng(drawPage());
   fs.writeFileSync(outPath, png, { mode: 0o644 });
   fs.chmodSync(outPath, 0o644);
-  fs.chmodSync(outDir, 0o755);
   console.log(`wrote ${outPath} (${png.length} bytes, ${WIDTH}x${HEIGHT})`);
 }
 
